@@ -33,11 +33,11 @@
       <a href="#menu">Menú</a>
       <a href="#galeria">Galería</a>
       <a href="#ubicacion">Ubicación</a>
-      <a href="https://wa.me/525630094444" target="_blank" rel="noopener" class="nav-whatsapp">Pedir por WhatsApp</a>
+      <a href="#menu" class="nav-whatsapp cart-open-trigger">Ordenar</a>
     </nav>
 
     <div class="header-actions">
-      <a class="btn btn-accent" href="https://wa.me/525630094444" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      <a class="btn btn-accent cart-open-trigger" href="#menu">Ordenar</a>
       <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -52,8 +52,8 @@
     <h1>TEZCATLI<br><span>BURGUER'S</span></h1>
     <p class="hero-sub">Hamburguesas al carbón, alitas, jochos jumbo, charolas y postres — hechos para compartir (o no).</p>
     <div class="hero-actions">
-      <a href="#menu" class="btn btn-accent">Ver Menú</a>
-      <a href="tel:+525630094444" class="btn btn-outline">Llamar ahora</a>
+      <a href="#menu" class="btn btn-accent cart-open-trigger">Ordenar</a>
+      <a href="#menu" class="btn btn-outline">Ver Menú</a>
     </div>
   </div>
   <a class="scroll-cue" href="#marquee" aria-label="Bajar">↓</a>
@@ -100,7 +100,6 @@
         <p>La clásica cubierta de queso mozzarella gratinado con delicioso peperoni o champiñones. El sabor de una pizza en una hamburguesa.</p>
         <div class="featured-footer">
           <span class="price">$100</span>
-          <a href="https://wa.me/525630094444?text=Hola%2C%20quiero%20pedir%20una%20Pizzaburguer" target="_blank" rel="noopener" class="btn-small">Ordenar</a>
         </div>
       </article>
 
@@ -111,7 +110,6 @@
         <p>Doble carne, doble tocino, doble queso chihuahua, doble sabor, piña asada, salchicha roja y nuestro aderezo M/CH.</p>
         <div class="featured-footer">
           <span class="price">$130</span>
-          <a href="https://wa.me/525630094444?text=Hola%2C%20quiero%20pedir%20La%20Bestia" target="_blank" rel="noopener" class="btn-small">Ordenar</a>
         </div>
       </article>
 
@@ -122,7 +120,6 @@
         <p>Jugoso y suave filete de arrachera, tocino ahumado, queso chihuahua, coronada con guacamole de la casa y chiles toreados.</p>
         <div class="featured-footer">
           <span class="price">$135</span>
-          <a href="https://wa.me/525630094444?text=Hola%2C%20quiero%20pedir%20la%20hamburguesa%20de%20Arrachera" target="_blank" rel="noopener" class="btn-small">Ordenar</a>
         </div>
       </article>
 
@@ -134,6 +131,7 @@
   <div class="container">
     <p class="eyebrow center">Todo lo que servimos</p>
     <h2 class="section-title center">Menú completo</h2>
+    <p class="menu-intro">Toca <strong>+</strong> en cada producto para agregarlo a tu orden. Cuando termines, abre el carrito flotante para finalizar y enviar tu pedido por WhatsApp.</p>
 
     <div class="menu-tabs" id="menuTabs">
       <button class="menu-tab active" data-target="hamburguesas">Hamburguesas</button>
@@ -412,7 +410,7 @@
           </div>
         </div>
         <h3 class="menu-subhead">Envíos a domicilio</h3>
-        <div class="menu-list">
+        <div class="menu-list no-order">
           <div class="menu-item"><div class="menu-item-info"><h4>Pueblo</h4></div><div class="menu-item-price">$25</div></div>
           <div class="menu-item"><div class="menu-item-info"><h4>Unidades</h4></div><div class="menu-item-price">$30</div></div>
           <div class="menu-item"><div class="menu-item-info"><h4>Santa Rosa, Auris, San José</h4></div><div class="menu-item-price">$40</div></div>
@@ -519,6 +517,60 @@
     <p>Diseño inspirado en la plantilla <a href="https://burgersite.webflow.io/" target="_blank" rel="noopener">BurgerSite</a> de Webflow.</p>
   </div>
 </footer>
+
+<!-- Carrito / formulario de orden -->
+<button class="cart-fab" id="cartFab" aria-label="Ver mi orden" type="button">
+  🛒<span class="cart-fab-badge" id="cartBadge">0</span>
+</button>
+
+<div class="cart-backdrop" id="cartBackdrop"></div>
+
+<aside class="cart-modal" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="cart-modal-header">
+    <h3 id="cartTitle">Tu orden</h3>
+    <button class="cart-close" id="cartClose" aria-label="Cerrar" type="button">×</button>
+  </div>
+
+  <div class="cart-modal-body">
+    <div class="cart-empty" id="cartEmpty">
+      <p>Aún no has agregado nada a tu orden.</p>
+      <a href="#menu" class="btn btn-accent" id="cartGoMenu">Ir al menú</a>
+    </div>
+
+    <ul class="cart-items" id="cartItems"></ul>
+
+    <div class="cart-summary" id="cartSummary" hidden>
+      <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+
+      <label class="cart-field">
+        Zona de entrega
+        <select id="deliveryZone">
+          <option value="0">Recoger en tienda — $0</option>
+          <option value="25">Pueblo — $25</option>
+          <option value="30">Unidades — $30</option>
+          <option value="40">Santa Rosa, Auris, San José — $40</option>
+          <option value="50">Cuautlalpan o Km 27 — $50</option>
+        </select>
+      </label>
+
+      <div class="cart-row"><span>Envío</span><span id="cartDelivery">$0</span></div>
+      <div class="cart-row cart-total"><span>Total</span><span id="cartTotal">$0</span></div>
+
+      <label class="cart-field">Nombre
+        <input type="text" id="custName" placeholder="Tu nombre">
+      </label>
+      <label class="cart-field" id="addressField">Dirección
+        <textarea id="custAddress" rows="2" placeholder="Calle, número, referencias"></textarea>
+      </label>
+      <label class="cart-field">Notas (opcional)
+        <textarea id="custNotes" rows="2" placeholder="Sin cebolla, término de la carne, etc."></textarea>
+      </label>
+
+      <a href="https://wa.me/525630094444" target="_blank" rel="noopener" class="btn btn-accent cart-checkout" id="checkoutWhatsapp">Ordenar por WhatsApp</a>
+      <button class="cart-clear" id="cartClear" type="button">Vaciar orden</button>
+    </div>
+  </div>
+</aside>
 
 <script src="js/script.js"></script>
 </body>
